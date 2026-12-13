@@ -1,0 +1,8 @@
+{
+  "name": "AJALA BUILDING MATERIALS",
+  "description": "Retail and wholesale supplier of quality cement, steel, roofing, plumbing, electrical, and finishing building materials across Nigeria, owned by MR AJALA BABATUNDE ELIEGHA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

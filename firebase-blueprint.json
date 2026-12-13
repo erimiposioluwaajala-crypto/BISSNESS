@@ -1,0 +1,739 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Building material product listed in the AJALA BUILDING MATERIALS catalog.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Cement",
+            "Iron rods and steel",
+            "Roofing sheets",
+            "Roofing accessories",
+            "Blocks and bricks",
+            "Granite and sharp sand",
+            "Plumbing materials",
+            "Electrical materials",
+            "Paints and accessories",
+            "Tiles and flooring",
+            "Doors and windows",
+            "Ceiling materials",
+            "Building tools",
+            "Pipes and fittings"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "priceNgn": {
+          "type": "number"
+        },
+        "priceOnRequest": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "inStock": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "category",
+        "description",
+        "unit",
+        "priceNgn",
+        "priceOnRequest",
+        "imageUrl",
+        "inStock",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer material enquiry submitted via the enquiry or contact form.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "trackingCode": {
+          "type": "string",
+          "pattern": "^AJL-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "maxLength": 32
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "productRequired": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "quantityRequired": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "quoted", "resolved"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "trackingCode",
+        "fullName",
+        "phone",
+        "email",
+        "location",
+        "productRequired",
+        "quantityRequired",
+        "deliveryAddress",
+        "message",
+        "status",
+        "adminNotes",
+        "customerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Multi-item quotation request and administrator pricing response.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "trackingCode": {
+          "type": "string",
+          "pattern": "^AJL-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "maxLength": 32
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "estimatedTotalNgn": {
+          "type": "number"
+        },
+        "quotedTotalNgn": {
+          "type": "number"
+        },
+        "adminResponse": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "quoted", "accepted", "declined"]
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "trackingCode",
+        "customerName",
+        "phone",
+        "email",
+        "location",
+        "deliveryAddress",
+        "notes",
+        "itemsSummary",
+        "itemCount",
+        "estimatedTotalNgn",
+        "quotedTotalNgn",
+        "adminResponse",
+        "status",
+        "customerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LineItem": {
+      "title": "LineItem",
+      "description": "Individual product line item inside a quotation or order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "unitPriceNgn": {
+          "type": "number"
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "productName",
+        "unit",
+        "quantity",
+        "unitPriceNgn",
+        "customerUid"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer supply order and site delivery request.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "trackingCode": {
+          "type": "string",
+          "pattern": "^AJL-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "maxLength": 32
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "totalAmountNgn": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pay_on_delivery", "bank_transfer", "quote_order"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"]
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "trackingCode",
+        "customerName",
+        "phone",
+        "email",
+        "deliveryAddress",
+        "city",
+        "preferredDate",
+        "itemsSummary",
+        "itemCount",
+        "totalAmountNgn",
+        "paymentMethod",
+        "status",
+        "deliveryNotes",
+        "customerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free public lookup record for tracking enquiries, quotations, and orders by tracking code.",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "pattern": "^AJL-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "maxLength": 32
+        },
+        "recordType": {
+          "type": "string",
+          "enum": ["enquiry", "quotation", "order"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "reviewed",
+            "quoted",
+            "accepted",
+            "declined",
+            "confirmed",
+            "dispatched",
+            "delivered",
+            "resolved",
+            "cancelled"
+          ]
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "summaryLabel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackingCode",
+        "recordType",
+        "status",
+        "city",
+        "itemCount",
+        "summaryLabel",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile storing saved contact and site delivery defaults.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "defaultLocation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "defaultLocation",
+        "defaultAddress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Administrator-editable business contact information and homepage copy.",
+      "type": "object",
+      "properties": {
+        "businessName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "heroHeading": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "heroDescription": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "officeHours": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "aboutStory": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "businessName",
+        "ownerName",
+        "heroHeading",
+        "heroDescription",
+        "phone",
+        "whatsappNumber",
+        "email",
+        "address",
+        "officeHours",
+        "aboutStory",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified contractor or client testimonial.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "company": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorName",
+        "role",
+        "company",
+        "location",
+        "quote",
+        "rating",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly browsable building material catalog managed by administrators."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer material enquiries containing contact and delivery PII."
+    },
+    "/quotations/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Multi-item quotation requests and administrator responses."
+    },
+    "/quotations/{quoteId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/LineItem" },
+      "description": "Line items belonging to a quotation request."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer supply orders and site delivery requests."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/LineItem" },
+      "description": "Line items belonging to an order."
+    },
+    "/orderTracking/{trackingCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Public PII-free tracking lookup record keyed by tracking code."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents restricted to owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry for RBAC lookup."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Public business content and editable contact details managed by administrators."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Public customer testimonials managed by administrators."
+    }
+  }
+}
